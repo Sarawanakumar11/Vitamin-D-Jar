@@ -1,0 +1,14 @@
+name = "vitamin-d-jars-relay"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+# Origin of the GitHub Pages site (no path, no trailing slash). Comma-separate to allow more.
+# Check this matches your real Pages URL before deploying.
+ALLOWED_ORIGIN = "https://sarawanakumar11.github.io"
+# Time zone used for the time shown in the Telegram message.
+TIMEZONE = "Asia/Kuala_Lumpur"
+
+# Secrets (never put these in this file):
+#   wrangler secret put BOT_TOKEN
+#   wrangler secret put CHAT_ID

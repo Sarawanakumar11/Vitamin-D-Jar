@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#14101c">
+  <title>Vitamin D's Jars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="scene">
+    <div class="bokeh" aria-hidden="true"></div>
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <div class="glass-sheen" aria-hidden="true"></div>
+    <div class="lamp" aria-hidden="true"></div>
+
+    <main class="room">
+      <header class="title">
+        <h1>Vitamin D's Jars</h1>
+        <p>How are you feeling? Pick a jar.</p>
+      </header>
+
+      <section id="shelf" class="shelf" aria-label="Mood jars"></section>
+
+      <div class="cup" aria-hidden="true">
+        <span class="steam s1"></span><span class="steam s2"></span><span class="steam s3"></span>
+        <span class="mug"></span>
+      </div>
+    </main>
+  </div>
+
+  <div id="overlay" class="overlay" aria-hidden="true">
+    <div class="glow-rise" id="glowRise"></div>
+    <div class="hug-anim" id="hugAnim" aria-hidden="true">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="hug-ring"></span>
+    </div>
+    <div class="note" id="note" role="dialog" aria-modal="true" aria-labelledby="noteText">
+      <div class="note-inner">
+        <p class="note-opener" id="noteOpener"></p>
+        <p class="note-text" id="noteText"></p>
+        <p class="note-sign" id="noteSign"></p>
+        <div class="note-actions">
+          <button type="button" class="btn primary" id="btnAnother">Another one</button>
+          <button type="button" class="btn" id="btnKnow">Let Sara know 💛</button>
+          <button type="button" class="btn hug-btn" id="btnHug" hidden>Send him a hug back 🤗</button>
+          <button type="button" class="btn" id="btnBack">Back to the shelf</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="bell" id="bell" aria-label="Notification settings" aria-expanded="false">🔔</button>
+  <div class="settings" id="settings" hidden>
+    <label class="switch-row">
+      <input type="checkbox" id="pingToggle">
+      <span class="switch" aria-hidden="true"></span>
+      <span>Sara gets a ping when I open the hug or miss-you jars</span>
+    </label>
+    <p class="settings-note">The "Let Sara know 💛" and hug-back buttons always send a ping when you press them.</p>
+  </div>
+
+  <div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consentText" hidden>
+    <div class="consent-card">
+      <p class="consent-text" id="consentText">Sara gets a little ping on Telegram when you open the hug or miss-you jars, so he knows when to check on you 💛</p>
+      <p class="consent-sub">Nothing else is shared, and you can change this any time with the 🔔.</p>
+      <div class="note-actions">
+        <button type="button" class="btn primary" id="consentYes">That's sweet</button>
+        <button type="button" class="btn" id="consentNo">Not now</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/messages.js"></script>
+  <script src="js/rain.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
