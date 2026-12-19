@@ -21,7 +21,7 @@ The page never holds the bot token. It calls a small Cloudflare Worker (`worker/
 
 What gets sent: the jar label, the kind (opened / "Let Sara know" / hug back / keeps coming back) and the time. Nothing else. Automatic pings fire only if she said yes on the first-visit card (changeable with the 🔔), and only in two cases:
 
-- she opens a jar in `AUTO_PING_JARS` (hug, miss), or
+- she opens a jar in `AUTO_PING_JARS` (hug, miss, thinking, love), or
 - she reaches the per-visit note limit on a hard-day jar in `ALERT_JARS` (sad, cry, angry, stressed, lonely, doubt, home, tired, nervous), once per jar per visit.
 
 `AUTO_PING_JARS` and `ALERT_JARS` exist in both `js/config.js` and `worker/worker.js`. Keep them in sync, and redeploy the Worker (`npx wrangler deploy`) after changing the Worker's copy. If the wording of what pings cover changes, bump `PING_VER` in `js/app.js` so everyone is asked again.

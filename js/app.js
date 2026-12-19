@@ -19,7 +19,8 @@
   const PING_VER_KEY = "vdj.pings.ver";
   // Bump when the wording of what pings cover changes, so she is asked again.
   // v2: also pings when she reaches the per-visit limit on a hard-day jar.
-  const PING_VER = 2;
+  // v3: also pings when she opens the thinking-of-you or love-you jars.
+  const PING_VER = 3;
   const PEACH = "244,164,138";
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

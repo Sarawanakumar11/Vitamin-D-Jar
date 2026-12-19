@@ -15,7 +15,7 @@ const JARS = {
 };
 const KINDS = ["open", "letknow", "hug", "limit"];
 // Keep both lists in sync with js/config.js
-const AUTO_PING_JARS = ["hug", "miss"];
+const AUTO_PING_JARS = ["hug", "miss", "thinking", "love"];
 const ALERT_JARS = ["sad", "cry", "angry", "stressed", "lonely", "doubt", "home", "tired", "nervous"];
 
 const RATE_LIMIT = 30;            // pings per hour per IP

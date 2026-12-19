@@ -1,6 +1,6 @@
 window.CONFIG = {
   WORKER_URL: "https://vitamin-d-jars-relay.sarawanakumar11.workers.dev", // empty = pings are no-ops
-  AUTO_PING_JARS: ["hug", "miss"],   // opening these pings (if she opted in)
+  AUTO_PING_JARS: ["hug", "miss", "thinking", "love"],   // opening these pings (if she opted in)
   // Hard-day jars: if she reaches the per-visit limit on one, a ping is sent (if she opted in).
   // Keep in sync with ALERT_JARS in worker/worker.js.
   ALERT_JARS: ["sad", "cry", "angry", "stressed", "lonely", "doubt", "home", "tired", "nervous"],
