@@ -7,10 +7,16 @@ const JARS = {
   cry: ["😭", "Want to cry"], hug: ["🤗", "Want a hug"], stressed: ["😰", "Stressed / overwhelmed"],
   sleep: ["🌙", "Can't sleep"], doubt: ["💭", "Doubting myself"], home: ["🏠", "Homesick"],
   motivate: ["💪", "Need motivation"], happy: ["😊", "Happy, want to share"],
-  lonely: ["😶", "Lonely"], calm: ["🍃", "Need some calm"]
+  lonely: ["😶", "Lonely"], calm: ["🍃", "Need some calm"],
+  tired: ["😴", "Tired"], nervous: ["😬", "Nervous"], bored: ["🥱", "Bored"],
+  excited: ["🤩", "Excited"], proud: ["🌟", "Proud of myself"], grateful: ["🌸", "Grateful"],
+  celebrate: ["🎉", "Celebrate!"], laugh: ["😂", "Need a laugh"],
+  thinking: ["💫", "Thinking of you"], love: ["💗", "Love you"]
 };
-const KINDS = ["open", "letknow", "hug"];
-const AUTO_PING_JARS = ["hug", "miss"]; // keep in sync with js/config.js
+const KINDS = ["open", "letknow", "hug", "limit"];
+// Keep both lists in sync with js/config.js
+const AUTO_PING_JARS = ["hug", "miss"];
+const ALERT_JARS = ["sad", "cry", "angry", "stressed", "lonely", "doubt", "home", "tired", "nervous"];
 
 const RATE_LIMIT = 30;            // pings per hour per IP
 const RATE_WINDOW_MS = 60 * 60 * 1000;
@@ -40,6 +46,7 @@ function clock(tz) {
 function buildText(jar, kind, time) {
   const emoji = JARS[jar][0], label = JARS[jar][1];
   if (kind === "hug") return "🤗 Vitamin D sent you a hug back (" + time + ")";
+  if (kind === "limit") return emoji + " Vitamin D keeps coming back to " + label + ", might be a good time to check on her (" + time + ")";
   if (kind === "letknow") return "💛 Vitamin D wants you to reach out, from " + label + " " + emoji + " (" + time + ")";
   return emoji + " Vitamin D opened " + label + " (" + time + ")";
 }
@@ -77,6 +84,7 @@ export default {
     if (!Object.prototype.hasOwnProperty.call(JARS, jar)) return reply(400);
     if (KINDS.indexOf(kind) === -1) return reply(400);
     if (kind === "open" && AUTO_PING_JARS.indexOf(jar) === -1) return reply(400);
+    if (kind === "limit" && ALERT_JARS.indexOf(jar) === -1) return reply(400);
     if (kind === "hug" && jar !== "hug") return reply(400);
     if (!env.BOT_TOKEN || !env.CHAT_ID) return reply(500);
 

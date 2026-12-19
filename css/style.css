@@ -32,8 +32,17 @@ body{
 .title p{font-size:.95rem;opacity:.8;margin-top:2px}
 
 /* shelves: each row of jars sits on a wooden plank */
-.shelf{width:100%;max-width:640px;display:grid;
-  grid-template-columns:repeat(3,1fr);row-gap:0}
+.shelf{width:100%;max-width:640px}
+.rack{display:grid;grid-template-columns:repeat(3,1fr);row-gap:0}
+.group{margin-bottom:10px}
+.sign{position:relative;display:table;margin:22px auto 10px;padding:3px 18px 4px;
+  font-family:"Caveat",cursive;font-weight:700;font-size:1.5rem;color:#ffe2b8;letter-spacing:.3px;
+  background:linear-gradient(180deg,#6e4727,#4d2f18);border:1px solid #8a5a34;border-radius:6px;
+  box-shadow:0 4px 10px rgba(0,0,0,.5);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.sign::before,.sign::after{content:"";position:absolute;top:-10px;width:2px;height:10px;background:#a8744a}
+.sign::before{left:16px}.sign::after{right:16px}
+.jar.spacer{pointer-events:none;animation:none}
+.jar.spacer .jar-body,.jar.spacer .label{visibility:hidden}
 .jar{
   position:relative;background:none;border:0;color:inherit;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;
@@ -80,7 +89,7 @@ body{
 @keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-14px) scaleX(1.6)}}
 
 @media (min-width:520px){
-  .shelf{grid-template-columns:repeat(4,1fr)}
+  .rack{grid-template-columns:repeat(4,1fr)}
   .glass{width:80px;height:88px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -147,7 +156,7 @@ body{
 
 /* ---------- hug jar (step 4) ---------- */
 .overlay::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .9s;
-  background:radial-gradient(circle at 50% 55%,rgba(244,164,138,.6),rgba(244,164,138,.15) 55%,transparent 80%)}
+  background:radial-gradient(circle at 50% 55%,rgba(var(--warmrgb,244,164,138),.6),rgba(var(--warmrgb,244,164,138),.15) 55%,transparent 80%)}
 .overlay.warm::before{opacity:1}
 .btn[hidden]{display:none}
 
@@ -203,3 +212,40 @@ body{
   box-shadow:0 18px 50px rgba(0,0,0,.6)}
 .consent-text{font-family:"Caveat",cursive;font-size:1.65rem;line-height:1.3;margin-bottom:8px}
 .consent-sub{font-size:.85rem;opacity:.75;margin-bottom:16px}
+
+/* ---------- rain button ---------- */
+.rain-btn{right:62px}
+.rain-btn:not(.off){background:rgba(80,120,170,.55);border-color:rgba(160,200,240,.6)}
+
+/* ---------- per-jar mood effects (js/fx.js) ---------- */
+.fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .3s}
+.overlay.open .fx{opacity:0}
+.fx-p{position:absolute;display:block;line-height:1;animation-fill-mode:both;animation-timing-function:ease-in;will-change:transform,opacity}
+.sh-drop{background:linear-gradient(transparent,var(--c));border-radius:2px;opacity:.85}
+.sh-ember{border-radius:50%;background:var(--c);box-shadow:0 0 8px 2px var(--c)}
+.sh-dot{border-radius:50%;background:var(--c);box-shadow:0 0 14px 5px var(--c)}
+.sh-bubble{border-radius:50%;border:1.5px solid var(--c);background:rgba(255,255,255,.06)}
+.sh-conf{background:var(--c);border-radius:2px}
+
+.fx-fall{top:-8%;animation-name:fxFall}
+.fx-rise{bottom:-8%;animation-name:fxRise;animation-timing-function:ease-out}
+.fx-twinkle{animation-name:fxTwinkle;animation-timing-function:ease-in-out;text-shadow:0 0 10px var(--c)}
+.fx-converge{left:50%;top:50%;margin:-5px 0 0 -5px;animation-name:fxConverge;animation-timing-function:ease-in-out}
+.fx-burst{left:50%;top:50%;animation-name:fxBurst;animation-timing-function:ease-out}
+.fx-ring{left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border:2px solid var(--c);border-radius:50%;animation-name:fxRing;animation-timing-function:ease-out}
+.fx-breathe{left:50%;top:50%;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;
+  background:radial-gradient(circle,var(--c),transparent 70%);animation-name:fxBreathe;animation-timing-function:ease-in-out}
+.fx-bars{left:20%;width:60%;height:3px;border-radius:3px;background:var(--c);box-shadow:0 0 8px var(--c);animation-name:fxBars;animation-timing-function:ease-in-out}
+.fx-pop{left:50%;top:50%;animation-name:fxPop;animation-timing-function:cubic-bezier(.2,1.4,.4,1);text-align:center}
+
+@keyframes fxFall{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate3d(var(--dx),115vh,0) rotate(var(--rot));opacity:0}}
+@keyframes fxRise{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translate3d(var(--dx),-110vh,0) rotate(calc(var(--rot) / 4));opacity:0}}
+@keyframes fxTwinkle{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.15) rotate(40deg);opacity:1}100%{transform:scale(0) rotate(90deg);opacity:0}}
+@keyframes fxConverge{0%{transform:translate(var(--sx),var(--sy)) scale(.6);opacity:0}30%{opacity:1}85%{opacity:1}100%{transform:translate(0,0) scale(1.4);opacity:0}}
+@keyframes fxBurst{0%{transform:translate(-50%,-50%) scale(0);opacity:0}15%{opacity:1}100%{transform:translate(calc(-50% + var(--bx)),calc(-50% + var(--by))) scale(1.2) rotate(var(--rot));opacity:0}}
+@keyframes fxRing{0%{transform:scale(.2);opacity:.9}100%{transform:scale(4.2);opacity:0}}
+@keyframes fxBreathe{0%{transform:scale(.45);opacity:0}45%{transform:scale(1.9);opacity:.85}100%{transform:scale(2.4);opacity:0}}
+@keyframes fxBars{0%{transform:translateY(var(--dy)) rotate(var(--rot));opacity:0}25%{opacity:.9}70%{transform:translateY(0) rotate(0);opacity:.9}100%{transform:translateY(0) rotate(0);opacity:0}}
+@keyframes fxPop{0%{transform:translate(-50%,-50%) scale(0);opacity:0}35%{transform:translate(-50%,-50%) scale(1.2);opacity:1}70%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-62%) scale(1);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){.fx{display:none}}

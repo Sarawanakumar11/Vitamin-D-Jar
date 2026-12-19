@@ -19,7 +19,17 @@ All notes live in `js/messages.js`, one array per jar id. No greeting or sign-of
 
 The page never holds the bot token. It calls a small Cloudflare Worker (`worker/worker.js`), which holds the secrets and talks to Telegram. Until `WORKER_URL` is set in `js/config.js`, every ping is a silent no-op.
 
-What gets sent: the jar label, the kind (opened / "Let Sara know" / hug back) and the time. Nothing else. Automatic pings fire only for the jars in `AUTO_PING_JARS` and only if she said yes on the first-visit card (changeable with the 🔔).
+What gets sent: the jar label, the kind (opened / "Let Sara know" / hug back / keeps coming back) and the time. Nothing else. Automatic pings fire only if she said yes on the first-visit card (changeable with the 🔔), and only in two cases:
+
+- she opens a jar in `AUTO_PING_JARS` (hug, miss), or
+- she reaches the per-visit note limit on a hard-day jar in `ALERT_JARS` (sad, cry, angry, stressed, lonely, doubt, home, tired, nervous), once per jar per visit.
+
+`AUTO_PING_JARS` and `ALERT_JARS` exist in both `js/config.js` and `worker/worker.js`. Keep them in sync, and redeploy the Worker (`npx wrangler deploy`) after changing the Worker's copy. If the wording of what pings cover changes, bump `PING_VER` in `js/app.js` so everyone is asked again.
+
+## Jars, groups, effects and rain
+
+- Jars and shelf groups are in `js/config.js` (`JARS`, `GROUPS`). A new jar needs an entry in both, an array of notes in `js/messages.js`, and (optionally) a mood effect in `js/fx.js`.
+- The rain sound is the 🌧️ button in the top corner. It's off by default, loads the audio only when turned on, and remembers her choice. The file is set by `RAIN_SRC` in `js/config.js`.
 
 ### 1. Create the bot
 

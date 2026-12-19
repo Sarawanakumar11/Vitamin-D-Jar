@@ -13,7 +13,14 @@
   const settings = document.getElementById("settings");
   const pingToggle = document.getElementById("pingToggle");
   const consent = document.getElementById("consent");
+  const fxEl = document.getElementById("fx");
+  const rainBtn = document.getElementById("rainBtn");
   const PING_KEY = "vdj.pings"; // "on" | "off" | unset (not asked yet)
+  const PING_VER_KEY = "vdj.pings.ver";
+  // Bump when the wording of what pings cover changes, so she is asked again.
+  // v2: also pings when she reaches the per-visit limit on a hard-day jar.
+  const PING_VER = 2;
+  const PEACH = "244,164,138";
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let current = null;   // { jar, btn }
@@ -21,24 +28,61 @@
   let animating = false;
   let lastOpener = -1, lastSign = -1;
 
-  // ---- shelf ----
-  CONFIG.JARS.forEach(function (jar) {
-    const btn = document.createElement("button");
-    btn.className = "jar";
-    btn.type = "button";
-    btn.dataset.id = jar.id;
-    btn.style.setProperty("--glow", jar.color);
-    btn.setAttribute("aria-label", jar.label);
-    btn.innerHTML =
-      '<span class="jar-body">' +
-        '<span class="lid"></span>' +
-        '<span class="glass"><span class="fill"></span><span class="emoji">' + jar.emoji + '</span></span>' +
-      '</span>' +
-      '<span class="label">' + jar.label + '</span>';
-    btn.style.animationDelay = (Math.random() * -6).toFixed(2) + "s";
-    btn.addEventListener("click", function () { openJar(jar, btn); });
-    shelf.appendChild(btn);
+  // ---- shelf (jars grouped under little wooden signs) ----
+  const jarById = {};
+  CONFIG.JARS.forEach(function (j) { jarById[j.id] = j; });
+
+  CONFIG.GROUPS.forEach(function (g) {
+    const section = document.createElement("section");
+    section.className = "group";
+    const sign = document.createElement("h2");
+    sign.className = "sign";
+    sign.textContent = g.title;
+    const rack = document.createElement("div");
+    rack.className = "rack";
+    g.jars.forEach(function (id) {
+      const jar = jarById[id];
+      if (!jar) return;
+      const btn = document.createElement("button");
+      btn.className = "jar";
+      btn.type = "button";
+      btn.dataset.id = jar.id;
+      btn.style.setProperty("--glow", jar.color);
+      btn.setAttribute("aria-label", jar.label);
+      btn.innerHTML =
+        '<span class="jar-body">' +
+          '<span class="lid"></span>' +
+          '<span class="glass"><span class="fill"></span><span class="emoji">' + jar.emoji + '</span></span>' +
+        '</span>' +
+        '<span class="label">' + jar.label + '</span>';
+      btn.style.animationDelay = (Math.random() * -6).toFixed(2) + "s";
+      btn.addEventListener("click", function () { openJar(jar, btn); });
+      rack.appendChild(btn);
+    });
+    section.appendChild(sign);
+    section.appendChild(rack);
+    shelf.appendChild(section);
   });
+
+  // Pad each group's last row with empty slots so the wooden plank runs the full width.
+  const wide = window.matchMedia("(min-width: 520px)");
+  function padRows() {
+    const cols = wide.matches ? 4 : 3;
+    shelf.querySelectorAll(".rack").forEach(function (rack) {
+      rack.querySelectorAll(".spacer").forEach(function (s) { s.remove(); });
+      const real = rack.querySelectorAll(".jar").length;
+      for (let i = (cols - (real % cols)) % cols; i > 0; i--) {
+        const sp = document.createElement("div");
+        sp.className = "jar spacer";
+        sp.setAttribute("aria-hidden", "true");
+        sp.innerHTML = '<span class="jar-body"><span class="lid"></span><span class="glass"></span></span><span class="label">&nbsp;</span>';
+        rack.appendChild(sp);
+      }
+    });
+  }
+  padRows();
+  if (wide.addEventListener) wide.addEventListener("change", padRows);
+  else if (wide.addListener) wide.addListener(padRows);
 
   // ---- helpers ----
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
@@ -117,7 +161,10 @@
     } catch (e) { /* silent */ }
   }
 
-  function pingsOn() { return read("localStorage", PING_KEY, null) === "on"; }
+  // Pings count only if she said yes to the current wording.
+  function pingsOn() {
+    return read("localStorage", PING_KEY, null) === "on" && read("localStorage", PING_VER_KEY, 0) === PING_VER;
+  }
 
   function fillNote(jar) {
     btnKnow.disabled = false;
@@ -139,6 +186,11 @@
     elSign.textContent = CONFIG.SIGN_OFFS[lastSign];
     bumpCount(jar.id);
     btnAnother.hidden = false;
+    // Reaching the limit on a hard-day jar: let Sara know (once per jar per visit, if she opted in).
+    if (CONFIG.UNLIMITED_JARS.indexOf(jar.id) === -1 && CONFIG.ALERT_JARS.indexOf(jar.id) !== -1 &&
+        shownCount(jar.id) === CONFIG.PER_VISIT_LIMIT && pingsOn()) {
+      ping("limit", jar.id);
+    }
   }
 
   // ---- open animation: lift/wobble 400 + lid 400 + rise 600 + unfold 500 ----
@@ -152,14 +204,24 @@
     overlay.setAttribute("aria-hidden", "false");
 
     const isHug = jar.id === "hug";
+    const fx = window.FX && window.FX[jar.id];
     if (reduce) { showNote(); return; }
 
     animating = true;
     btn.classList.add("opening");
     if (isHug) {
       // Lid opens, two soft shapes wrap into a hug (~1.5 s), then the note.
+      overlay.style.setProperty("--warmrgb", PEACH);
       later(function () { overlay.classList.add("on", "warm", "hugging"); }, 800);
       later(showNote, 2400);
+    } else if (fx) {
+      // Lid opens, a short mood effect plays (~1.5 s), then the note.
+      later(function () {
+        if (fx.warm) { overlay.style.setProperty("--warmrgb", fx.warm); overlay.classList.add("warm"); }
+        overlay.classList.add("on");
+        window.playFx(fxEl, jar.id, jar.color);
+      }, 800);
+      later(showNote, 2300);
     } else {
       later(function () { overlay.classList.add("on", "rise"); }, 800);
       later(showNote, 1400);
@@ -169,7 +231,12 @@
   function showNote() {
     clearTimers();
     animating = false;
-    if (current && current.jar.id === "hug") overlay.classList.add("warm");
+    if (current) {
+      const f = window.FX && window.FX[current.jar.id];
+      const warm = current.jar.id === "hug" ? PEACH : (f && f.warm);
+      if (warm) { overlay.style.setProperty("--warmrgb", warm); overlay.classList.add("warm"); }
+    }
+    window.clearFx(fxEl);
     overlay.classList.add("on", "rise", "open");
     btnAnother.focus({ preventScroll: true });
   }
@@ -178,6 +245,7 @@
     clearTimers();
     animating = false;
     overlay.classList.remove("open", "rise", "on", "warm", "hugging");
+    window.clearFx(fxEl);
     overlay.setAttribute("aria-hidden", "true");
     if (current) {
       const b = current.btn;
@@ -206,7 +274,11 @@
     bell.classList.toggle("off", !on);
     bell.title = on ? "Pings on" : "Pings off";
   }
-  function setPings(on) { write("localStorage", PING_KEY, on ? "on" : "off"); syncBell(); }
+  function setPings(on) {
+    write("localStorage", PING_KEY, on ? "on" : "off");
+    write("localStorage", PING_VER_KEY, PING_VER);
+    syncBell();
+  }
 
   bell.addEventListener("click", function () {
     const open = settings.hidden;
@@ -228,9 +300,59 @@
   }
 
   syncBell();
-  if (read("localStorage", PING_KEY, null) === null) {
+  // Ask on the first visit, and again if she said yes under older wording that didn't cover everything.
+  const saved = read("localStorage", PING_KEY, null);
+  if (saved === null || (saved === "on" && read("localStorage", PING_VER_KEY, 0) !== PING_VER)) {
     consent.hidden = false;
     document.getElementById("consentYes").focus({ preventScroll: true });
+  }
+
+  // ---- rain sound (off by default; her choice is remembered) ----
+  const RAIN_KEY = "vdj.rain";
+  let rainAudio = null;
+  let rainWanted = read("localStorage", RAIN_KEY, "off") === "on";
+
+  function rainEl() {
+    if (!rainAudio) {
+      rainAudio = new Audio(CONFIG.RAIN_SRC);
+      rainAudio.loop = true;
+      rainAudio.volume = 0.5;
+      rainAudio.preload = "none";
+    }
+    return rainAudio;
+  }
+  function syncRain(playing) {
+    rainBtn.classList.toggle("off", !playing);
+    rainBtn.setAttribute("aria-pressed", String(playing));
+    rainBtn.title = playing ? "Rain sound on" : "Rain sound off";
+  }
+  function startRain() {
+    const p = rainEl().play();
+    syncRain(true);
+    if (p && p.catch) p.catch(function () { syncRain(false); });   // browser blocked it: stay off
+  }
+  function stopRain() { if (rainAudio) rainAudio.pause(); syncRain(false); }
+
+  rainBtn.addEventListener("click", function () {
+    rainWanted = !rainWanted;
+    write("localStorage", RAIN_KEY, rainWanted ? "on" : "off");
+    if (rainWanted) startRain(); else stopRain();
+  });
+  // Pause when she leaves the tab, resume when she's back.
+  document.addEventListener("visibilitychange", function () {
+    if (!rainWanted || !rainAudio) return;
+    if (document.hidden) rainAudio.pause(); else rainAudio.play().catch(function () {});
+  });
+  // If she left it on last time, browsers only allow sound after a tap: start on her first one.
+  syncRain(false);
+  if (rainWanted) {
+    const kick = function () {
+      document.removeEventListener("pointerdown", kick);
+      document.removeEventListener("keydown", kick);
+      if (rainWanted) startRain();
+    };
+    document.addEventListener("pointerdown", kick);
+    document.addEventListener("keydown", kick);
   }
 
   btnHug.addEventListener("click", function () {
