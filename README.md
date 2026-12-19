@@ -11,6 +11,10 @@ python -m http.server 8765 --bind 127.0.0.1
 
 Then open http://127.0.0.1:8765/.
 
+## After you change something
+
+`index.html` loads its CSS and JS with `?v=4` on the end. When you edit any file in `css/` or `js/`, bump that number in all six places (for example `?v=5`) before you push, so browsers fetch the new files instead of using their cached copy. Notes-only edits to `js/messages.js` need it too.
+
 ## Edit the notes
 
 All notes live in `js/messages.js`, one array per jar id. No greeting or sign-off: the page adds them. Openers and sign-offs are in `js/config.js`. If you change how many notes a jar has, its shuffle deck rebuilds itself.
