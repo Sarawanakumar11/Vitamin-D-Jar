@@ -249,3 +249,47 @@ body{
 @keyframes fxPop{0%{transform:translate(-50%,-50%) scale(0);opacity:0}35%{transform:translate(-50%,-50%) scale(1.2);opacity:1}70%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-62%) scale(1);opacity:0}}
 
 @media (prefers-reduced-motion:reduce){.fx{display:none}}
+
+/* ---------- breathing jar ---------- */
+/* below the rain and bell buttons (z 15), so she can still turn rain on */
+.breathe{position:fixed;inset:0;z-index:12;overflow-y:auto;display:flex;flex-direction:column;align-items:center;
+  padding:70px 18px max(24px,env(safe-area-inset-bottom));text-align:center;
+  background:rgba(12,14,24,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.breathe-modes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.breathe .mode,.breathe .btn{color:#f3e9dc;border-color:rgba(158,216,230,.6)}
+.breathe .mode{min-height:44px;padding:8px 16px;border-radius:22px;cursor:pointer;background:transparent;
+  border:1.5px solid rgba(158,216,230,.6);font:600 .9rem "Nunito",sans-serif}
+.breathe .mode[aria-pressed="true"],.breathe .btn.primary{background:#9ed8e6;border-color:#9ed8e6;color:#14202a}
+.breathe .mode:focus-visible,.breathe .btn:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.breathe-hint{margin-top:12px;font-size:.9rem;opacity:.8;max-width:320px;min-height:2.6em}
+.breathe-stage{position:relative;width:260px;height:260px;flex:none;margin:auto 0 8px;
+  display:flex;align-items:center;justify-content:center}
+.breathe-circle{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle,rgba(158,216,230,.55),rgba(158,216,230,.18) 60%,rgba(158,216,230,.05));
+  border:2px solid rgba(158,216,230,.7);box-shadow:0 0 40px rgba(158,216,230,.35);
+  transform:scale(var(--s,.6));transition-property:transform;transition-timing-function:ease-in-out}
+.breathe-text{position:relative;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.breathe-word{font-family:"Caveat",cursive;font-weight:700;font-size:1.9rem}
+.breathe-count{font-size:1.6rem;min-height:1.4em}
+.breathe-rounds{font-size:.85rem;opacity:.7;min-height:1.4em;margin-bottom:auto}
+.breathe-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:380px;padding-top:14px}
+@media (prefers-reduced-motion:reduce){.breathe-circle{transform:scale(.8);transition:none}}
+
+/* ---------- craving and meet-up forms ---------- */
+.tell{position:fixed;inset:0;z-index:12;overflow-y:auto;display:flex;flex-direction:column;align-items:center;
+  padding:70px 18px max(24px,env(safe-area-inset-bottom));
+  background:rgba(10,7,16,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tell-card{width:100%;max-width:380px;margin:auto 0;padding:24px 22px 20px;border-radius:8px;color:#3a2a1a;
+  background:linear-gradient(180deg,#f7ecd3,#ecdcb8);border-top:5px solid var(--glow,#e8c872);
+  box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.tell-title,.tell-status{font-family:"Caveat",cursive;font-size:1.65rem;line-height:1.3;margin-bottom:14px}
+.tell-status:empty{display:none}
+.tell-label{display:block;font-size:.9rem;font-weight:600;margin-bottom:12px}
+.tell-label input{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 10px;border-radius:8px;
+  border:1.5px solid #8a6a44;background:#fffaf0;color:#3a2a1a;font:1rem "Nunito",sans-serif}
+.tell-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{min-height:44px;padding:6px 14px;border-radius:22px;cursor:pointer;border:1.5px solid #8a6a44;
+  background:transparent;color:#3a2a1a;font:600 .9rem "Nunito",sans-serif}
+.chip[aria-pressed="true"]{background:#3a2a1a;color:#f7ecd3}
+.chip:focus-visible,.tell-label input:focus-visible{outline:3px solid #c9805f;outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:default}

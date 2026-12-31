@@ -13,7 +13,7 @@ Then open http://127.0.0.1:8765/.
 
 ## After you change something
 
-`index.html` loads its CSS and JS with `?v=4` on the end. When you edit any file in `css/` or `js/`, bump that number in all six places (for example `?v=5`) before you push, so browsers fetch the new files instead of using their cached copy. Notes-only edits to `js/messages.js` need it too.
+`index.html` loads its CSS and JS with `?v=5` on the end. When you edit any file in `css/` or `js/`, bump that number in all nine places (for example `?v=6`) before you push, so browsers fetch the new files instead of using their cached copy. Notes-only edits to `js/messages.js` need it too.
 
 ## Edit the notes
 
@@ -33,7 +33,9 @@ What gets sent: the jar label, the kind (opened / "Let Sara know" / hug back / k
 ## Jars, groups, effects and rain
 
 - Jars and shelf groups are in `js/config.js` (`JARS`, `GROUPS`). A new jar needs an entry in both, an array of notes in `js/messages.js`, and (optionally) a mood effect in `js/fx.js`.
+- The **Craving something** and **Jom, meet up** jars (Tell Sara) are small forms, set in `TELL` in `js/config.js`. Her words go to Telegram only when she taps Send. The Worker accepts up to 200 characters, so redeploy it after changing what these send.
 - The rain sound is the 🌧️ button in the top corner. It's off by default, loads the audio only when turned on, and remembers her choice. The file is set by `RAIN_SRC` in `js/config.js`.
+- The **Breathe with me** jar (Rest and focus) has three patterns, set in `BREATHE` in `js/config.js`. The voice clips go in `assets/voice/` (`in.mp3`, `hold.mp3`, `out.mp3`); without them the jar works silently. The rain is lowered while the voice speaks. Nothing from this jar is sent anywhere.
 
 ### 1. Create the bot
 

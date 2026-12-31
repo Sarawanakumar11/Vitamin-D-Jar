@@ -197,6 +197,8 @@
   // ---- open animation: lift/wobble 400 + lid 400 + rise 600 + unfold 500 ----
   function openJar(jar, btn) {
     if (current) return;
+    if (jar.id === "breathe") { window.Breathe.open(btn); return; }
+    if (CONFIG.TELL[jar.id]) { window.Tell.open(jar.id, btn); return; }
     current = { jar: jar, btn: btn };
     fillNote(jar);
     // Automatic ping: only for the listed jars, and only if she opted in.
@@ -317,8 +319,8 @@
     if (!rainAudio) {
       rainAudio = new Audio(CONFIG.RAIN_SRC);
       rainAudio.loop = true;
-      rainAudio.volume = 0.5;
       rainAudio.preload = "none";
+      window.Sound.routeRain(rainAudio);
     }
     return rainAudio;
   }
@@ -329,6 +331,7 @@
   }
   function startRain() {
     const p = rainEl().play();
+    window.Sound.unlock();
     syncRain(true);
     if (p && p.catch) p.catch(function () { syncRain(false); });   // browser blocked it: stay off
   }
@@ -342,7 +345,7 @@
   // Pause when she leaves the tab, resume when she's back.
   document.addEventListener("visibilitychange", function () {
     if (!rainWanted || !rainAudio) return;
-    if (document.hidden) rainAudio.pause(); else rainAudio.play().catch(function () {});
+    if (document.hidden) rainAudio.pause(); else { window.Sound.unlock(); rainAudio.play().catch(function () {}); }
   });
   // If she left it on last time, browsers only allow sound after a tap: start on her first one.
   syncRain(false);

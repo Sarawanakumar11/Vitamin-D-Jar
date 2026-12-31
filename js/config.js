@@ -11,12 +11,40 @@ window.CONFIG = {
   SIGN_OFFS: ["— Sara", "— your Sara", "— me 🙂"],
   RAIN_SRC: "assets/boons_freak-rain-sound-188158.mp3",
 
+  // Breathing jar: [phase, seconds]. Nothing about it is sent to Sara.
+  BREATHE: {
+    VOICE: { in: "assets/voice/in.mp3", hold: "assets/voice/hold.mp3", out: "assets/voice/out.mp3" },
+    PATTERNS: [
+      { id: "calm", name: "Easy calm", hint: "In for 4, out for 6. Gentle, good any time.", steps: [["in", 4], ["out", 6]] },
+      { id: "box",  name: "Box",       hint: "4 in, 4 hold, 4 out, 4 hold. For a busy mind.", steps: [["in", 4], ["hold", 4], ["out", 4], ["hold", 4]] },
+      { id: "478",  name: "4-7-8",     hint: "For sleep. The hold is long, so stop if you feel dizzy.", steps: [["in", 4], ["hold", 7], ["out", 8]] }
+    ]
+  },
+
+  // Jars with a form she fills in. Nothing is sent until she taps Send.
+  TELL: {
+    craving: {
+      title: "What are you craving? 🍨",
+      chips: ["Ice cream", "Teddy biscuit", "Mango", "Chinese food", "Kit Kat"],
+      typed: "Something else?",
+      sent: "Noted 📝 No promises… okay, maybe a small one 😏"
+    },
+    meet: {
+      title: "Oho, someone wants to meet me? 😏",
+      chips: ["Makan", "Coffee", "Walk", "Movie", "You decide"],
+      typed: "Or your own idea",
+      date: true,
+      sent: "Request sent! Let me check my very busy schedule… 😏 I'll get back to you."
+    }
+  },
+
   // Shelf groups, in display order.
   GROUPS: [
     { title: "Hard days",      jars: ["sad", "cry", "angry", "stressed", "lonely", "doubt", "home", "tired", "nervous", "bored"] },
     { title: "Good days",      jars: ["happy", "excited", "proud", "grateful", "celebrate", "laugh"] },
     { title: "Close to you",   jars: ["miss", "hug", "thinking", "love"] },
-    { title: "Rest and focus", jars: ["sleep", "calm", "motivate"] }
+    { title: "Tell Sara",      jars: ["craving", "meet"] },
+    { title: "Rest and focus", jars: ["breathe", "sleep", "calm", "motivate"] }
   ],
 
   JARS: [
@@ -33,6 +61,9 @@ window.CONFIG = {
     { id: "happy",    label: "Happy, want to share",   emoji: "😊", color: "#FFD166" },
     { id: "lonely",   label: "Lonely",                 emoji: "😶", color: "#D8A7B1" },
     { id: "calm",     label: "Need some calm",         emoji: "🍃", color: "#A8D5BA" },
+    { id: "breathe",  label: "Breathe with me",        emoji: "🫧", color: "#9ED8E6" },
+    { id: "craving",  label: "Craving something",      emoji: "🍨", color: "#F6A6B2" },
+    { id: "meet",     label: "Jom, meet up",           emoji: "☕", color: "#D7A86E" },
     // added later
     { id: "tired",     label: "Tired",                 emoji: "😴", color: "#A3A6C2" },
     { id: "nervous",   label: "Nervous",               emoji: "😬", color: "#7FC4C0" },

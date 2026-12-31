@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <div class="scene">
@@ -54,6 +54,45 @@
     </div>
   </div>
 
+  <div class="breathe" id="breathe" role="dialog" aria-modal="true" aria-label="Breathe with me" hidden>
+    <div class="breathe-modes" id="breatheModes"></div>
+    <p class="breathe-hint" id="breatheHint"></p>
+    <div class="breathe-stage">
+      <div class="breathe-circle" id="breatheCircle"></div>
+      <div class="breathe-text">
+        <p class="breathe-word" id="breatheWord" aria-live="polite"></p>
+        <p class="breathe-count" id="breatheCount"></p>
+      </div>
+    </div>
+    <p class="breathe-rounds" id="breatheRounds"></p>
+    <div class="breathe-actions">
+      <button type="button" class="btn primary" id="breatheStart">Start</button>
+      <button type="button" class="btn" id="breatheVoice"></button>
+      <button type="button" class="btn" id="breatheBack">Back to the shelf</button>
+    </div>
+  </div>
+
+  <div class="tell" id="tell" role="dialog" aria-modal="true" aria-labelledby="tellTitle" hidden>
+    <form class="tell-card" id="tellForm">
+      <p class="tell-title" id="tellTitle"></p>
+      <div id="tellFields">
+        <label class="tell-label" id="tellDateRow">Any date in mind? (optional)
+          <input type="date" id="tellDate">
+        </label>
+        <div class="tell-chips" id="tellChips"></div>
+        <label class="tell-label"><span id="tellTyped"></span>
+          <input type="text" id="tellText" maxlength="100" autocomplete="off">
+        </label>
+        <p class="consent-sub">This goes to Sara on Telegram when you tap Send.</p>
+      </div>
+      <p class="tell-status" id="tellStatus" role="status"></p>
+      <div class="note-actions">
+        <button type="submit" class="btn primary" id="tellSend">Send to Sara 💌</button>
+        <button type="button" class="btn" id="tellBack">Back to the shelf</button>
+      </div>
+    </form>
+  </div>
+
   <button type="button" class="bell rain-btn off" id="rainBtn" aria-label="Rain sound" aria-pressed="false" title="Rain sound">🌧️</button>
   <button type="button" class="bell" id="bell" aria-label="Notification settings" aria-expanded="false">🔔</button>
   <div class="settings" id="settings" hidden>
@@ -68,7 +107,7 @@
   <div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consentText" hidden>
     <div class="consent-card">
       <p class="consent-text" id="consentText">Sara gets a little ping on Telegram when you open the hug, miss-you, thinking-of-you or love-you jars, or when you keep coming back to the same hard-day jar, so he knows when to check on you 💛</p>
-      <p class="consent-sub">Only the jar and the time are shared, nothing else. You can change this any time with the 🔔.</p>
+      <p class="consent-sub">Only the jar and the time are shared, unless you type something and tap Send. You can change this any time with the 🔔.</p>
       <div class="note-actions">
         <button type="button" class="btn primary" id="consentYes">That's sweet</button>
         <button type="button" class="btn" id="consentNo">Not now</button>
@@ -76,10 +115,13 @@
     </div>
   </div>
 
-  <script src="js/config.js?v=4"></script>
-  <script src="js/messages.js?v=4"></script>
-  <script src="js/rain.js?v=4"></script>
-  <script src="js/fx.js?v=4"></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="js/config.js?v=5"></script>
+  <script src="js/messages.js?v=5"></script>
+  <script src="js/rain.js?v=5"></script>
+  <script src="js/fx.js?v=5"></script>
+  <script src="js/sound.js?v=5"></script>
+  <script src="js/breathe.js?v=5"></script>
+  <script src="js/tell.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>
